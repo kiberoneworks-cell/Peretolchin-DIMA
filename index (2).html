@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>67 Мелстрой Шакалов | Портфолио + Змейка (ИСПРАВЛЕНО)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #f7b32b;
+            --gold-glow: #ffcd7e;
+            --dark-bg: #070b14;
+            --card-bg: #0e1322;
+            --border-dim: #222b44;
+            --text-light: #eef2ff;
+            --text-dim: #a9b4e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, 'Poppins', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0f1c, #03050a);
+            color: var(--text-light);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f1425; border-radius: 12px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 12px; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3.5rem;
+            background: rgba(10, 15, 30, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 3rem;
+            padding: 2.2rem 2.5rem;
+            border: 1px solid rgba(247, 179, 43, 0.4);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.6);
+        }
+
+        .hero-info h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F7B32B, #FFDF8C, #F7B32B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .shake-badge {
+            display: inline-block;
+            background: #f7b32b20;
+            border-left: 5px solid var(--gold);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1rem;
+            animation: subtlePulse 2s infinite;
+        }
+
+        @keyframes subtlePulse {
+            0% { border-left-color: var(--gold); opacity: 0.8;}
+            50% { border-left-color: #ffdd88; opacity: 1;}
+            100% { border-left-color: var(--gold); opacity: 0.8;}
+        }
+
+        .hero-info p {
+            font-size: 1.25rem;
+            max-width: 580px;
+            color: var(--text-dim);
+            margin: 1rem 0 1.5rem;
+        }
+
+        .contact-chip {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-chip span {
+            background: #1a1f36;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: 0.2s;
+        }
+        .contact-chip span:hover { background: #2a3150; transform: translateY(-2px);}
+
+        .avatar {
+            background: radial-gradient(ellipse at 30% 30%, #f7b32b, #b45f06);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 6px rgba(247,179,43,0.2), 0 18px 35px -5px black;
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #0a0e1a;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .avatar:hover { transform: scale(1.03) rotate(2deg); }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 65%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), #f7b32b00);
+            border-radius: 4px;
+        }
+
+        .about-text {
+            background: rgba(20, 26, 45, 0.7);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-top: 0.5rem;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            border: 1px solid #2c3456;
+            backdrop-filter: blur(5px);
+        }
+
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0 1rem;
+        }
+        .fact-card {
+            background: #0b1020d9;
+            border-radius: 1.8rem;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid var(--gold);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .fact-card:hover { background: #141c32; transform: scale(1.02);}
+        .fact-emoji { font-size: 2.3rem; margin-bottom: 0.5rem;}
+        .fact-text { font-weight: 500; color: #ffe1a0; }
+
+        /* кнопка игры */
+        .game-button {
+            background: linear-gradient(95deg, #f7b32b, #e09d00);
+            border: none;
+            color: #0a0e1a;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #7a4f00;
+            margin-top: 10px;
+        }
+        .game-button:active { transform: translateY(2px); box-shadow: 0 3px 0 #7a4f00;}
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            padding: 1.6rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid #252e4a;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 24px 35px -12px #f7b32b40;
+            background: #141c30;
+        }
+        .project-icon { font-size: 2.7rem; margin-bottom: 0.65rem;}
+        .project-title { font-size: 1.7rem; font-weight: 700; color: #FFE5B4;}
+        .project-desc { color: #c2ccf0; margin: 0.75rem 0 1rem; flex-grow: 1;}
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.3rem;}
+        .tech-tag { background: #1f2a44; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.7rem; color: #ffde9c;}
+        .project-link {
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--gold);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: fit-content;
+        }
+
+        /* Модалка для игры и проектов */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(2, 4, 12, 0.95);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #0e1427;
+            max-width: 650px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid var(--gold);
+            box-shadow: 0 30px 45px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        /* стили игры змейка */
+        .snake-game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        canvas#snakeCanvas {
+            background-color: #0a0f1a;
+            border-radius: 20px;
+            box-shadow: 0 0 0 3px #f7b32b, 0 8px 25px black;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            image-rendering: crisp-edges;
+        }
+        .game-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .score-board {
+            background: #00000066;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .restart-btn {
+            background: var(--gold);
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #0a0e1a;
+        }
+        .direction-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+        }
+        .dir-btn {
+            background: #1f2a44;
+            border: none;
+            color: #ffde9c;
+            font-size: 1.5rem;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .dir-btn:active { background: #f7b32b; color: black;}
+
+        .secret-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000000aa;
+            backdrop-filter: blur(12px);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            z-index: 99;
+            border-left: 3px solid var(--gold);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 1.8rem;
+            border-top: 1px solid #232b48;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero-info h1 { font-size: 2.5rem; }
+            .section-title:after { left: 50%; transform: translateX(-50%); width: 80px; }
+            .section-title { display: block; text-align: center; }
+        }
+        .click-counter { background: #00000066; border-radius: 32px; padding: 4px 12px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="hero-info">
+            <div class="shake-badge">🐺⚡ СТАЯ МЕЛСТРОЯ ⚡🐺</div>
+            <h1>67 Мелстрой Шакалов</h1>
+            <p>«Шакал не спит — шакал кодит». Создаю хаос в коде, архитектуру из пепла и золотые репозитории. Лидер стаи, кибер-егерь и фанат нестандартных решений.</p>
+            <div class="contact-chip">
+                <span>📧 melkostroy@shakal.team</span>
+                <span>🐙 github/67melkostroy</span>
+                <span>🎮 Discord: .shakal67</span>
+            </div>
+            <div class="click-counter">
+                🤡 Лайков портфолио: <span id="likeCountDisplay" style="color:#f7b32b; font-weight:bold;">0</span>
+                <button id="secretLikeBtn" style="background:#f7b32b30; border-radius: 20px; padding: 2px 8px; cursor:pointer;">💛 лайк</button>
+            </div>
+        </div>
+        <div class="avatar" id="crazyAvatar">🐺🔥</div>
+    </div>
+
+    <h2 class="section-title">🐕 Обо мне и стае</h2>
+    <div class="about-text">
+        <p>🧨 <strong>«67 Мелстрой Шакалов»</strong> — это не просто никнейм, это философия. Мелстрой — наш духовный лидер, мастер архитектурного абсурда и вдохновитель хаотичного добра. В моей стае 67 цифровых шакалов, каждый отвечает за свой стэк: фронт, бэк, смарт-контракты и генерацию мемов.</p><br>
+        <p>💀 За 5 лет я собрал армию пет-проектов, участвовал в 12 хаккатонах, 3 раза побеждал в номинации «Самый неожиданный код». Обожаю приколы: в один из проектов зашифровал пасхалку с цитатой мелстроя про «ровные стены». Мой девиз: <strong>«Если проект не вызывает улыбку — переделай!»</strong>.</p>
+    </div>
+
+    <!-- БЛОК ПРИКОЛОВ + КНОПКА ЗМЕЙКИ -->
+    <h2 class="section-title">🎭 Законы Мелстроя & Игра</h2>
+    <div class="fun-facts" id="funFactsGrid"></div>
+    <div style="display: flex; justify-content: center; margin: 20px 0 15px;">
+        <button id="openSnakeGameBtn" class="game-button">🐍 СЫГРАТЬ В ЗМЕЙКУ (МЕЛСТРОЙ ВЕРСИЯ) 🐍</button>
+    </div>
+
+    <h2 class="section-title">📡 Артефакты стаи (проекты)</h2>
+    <div id="projectsContainer" class="projects-grid"></div>
+</div>
+
+<footer>⚡ 67 Мелстрой Шакалов • Все проекты open-source • Змейка работает! Еда подбирается 🍎</footer>
+
+<!-- Модалка для проектов -->
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeProjectModal">&times;</span>
+        <h3 id="modalTitle">Проект</h3>
+        <p id="modalDescription"></p>
+        <p id="modalTechStack"></p>
+        <div><a href="#" id="modalLink" class="project-link" target="_blank">🔗 Открыть репозиторий →</a></div>
+    </div>
+</div>
+
+<!-- Модалка для игры Змейка -->
+<div id="snakeModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close-modal" id="closeSnakeModal">&times;</span>
+        <h3 style="text-align:center; margin-bottom:12px;">🐍 ЗМЕЙКА: ШАКАЛ ПОЕДАЕТ ЗОЛОТО 🐍</h3>
+        <div class="snake-game-container">
+            <canvas id="snakeCanvas" width="500" height="500"></canvas>
+            <div class="game-controls">
+                <div class="score-board">🏆 Счёт: <span id="snakeScore">0</span></div>
+                <button id="restartSnakeBtn" class="restart-btn">🔄 Новая игра</button>
+            </div>
+            <div class="direction-buttons">
+                <button class="dir-btn" data-dir="up">▲ Вверх</button>
+                <button class="dir-btn" data-dir="left">◄ Лев</button>
+                <button class="dir-btn" data-dir="down">▼ Вниз</button>
+                <button class="dir-btn" data-dir="right">Прав ►</button>
+            </div>
+            <p style="font-size:0.75rem; text-align:center; margin-top:8px;">🎮 Управление стрелками / кнопки | Золото = +1 очко</p>
+        </div>
+    </div>
+</div>
+
+<div id="secretToast" class="secret-toast">🐺 МЕЛСТРОЙ ОДОБРЯЕТ 🐺</div>
+
+<script>
+    // ---------- ПРОЕКТЫ (9 штук) ----------
+    const projectsData = [
+        { id: 1, title: "Шакалий AI Классификатор", shortDesc: "Нейросеть, отличающая мем от кода (94% точности).", fullDesc: "Глубокая нейронка на трансформерах. Деплой в телеграм-боте.", techStack: ["Python", "PyTorch", "React"], demoLink: "https://github.com/", icon: "🧠" },
+        { id: 2, title: "ShakalFlow Dashboard", shortDesc: "Мониторинг активности стаи в реальном времени.", fullDesc: "Дашборд показывает метрики хаоса: коммиты, число сломанных билдов.", techStack: ["React", "D3.js", "Socket.io"], demoLink: "https://github.com/", icon: "📈" },
+        { id: 3, title: "67 NFT Мелстрои", shortDesc: "Генеративный арт 1111 шакалов.", fullDesc: "ERC-721 с роялти, собрали 12 ETH.", techStack: ["Solidity", "Hardhat", "Next.js"], demoLink: "https://github.com/", icon: "🖼️" },
+        { id: 4, title: "Бот 'Снайпер Мелстроя'", shortDesc: "Арбитраж токенов + шутки голосом.", fullDesc: "Телеграм-бот с сигналами.", techStack: ["Python", "aiogram", "Web3"], demoLink: "https://t.me/", icon: "📡" },
+        { id: 5, title: "3D Портфолио Шакала", shortDesc: "Модель мелстроя в космосе.", fullDesc: "Three.js с шейдерами.", techStack: ["Three.js", "WebGL"], demoLink: "https://github.com/", icon: "🌕" },
+        { id: 6, title: "CodeShakal IDE", shortDesc: "Онлайн-редактор с компиляцией.", fullDesc: "Поддержка комнат.", techStack: ["React", "Monaco"], demoLink: "https://github.com/", icon: "⌨️" },
+        { id: 7, title: "DeFi панель", shortDesc: "Агрегатор ликвидности.", fullDesc: "Интерфейс для обмена токенов.", techStack: ["Vue.js", "Web3.js"], demoLink: "https://github.com/", icon: "🔄" },
+        { id: 8, title: "CLI утилита 'Shakal Packer'", shortDesc: "Сжатие с ASCII-шакалом.", fullDesc: "На Rust, шифрует файлы.", techStack: ["Rust"], demoLink: "https://github.com/", icon: "📦" },
+        { id: 9, title: "Meme Generator", shortDesc: "Генератор мемов с фразами.", fullDesc: "React + Canvas, 67 фраз.", techStack: ["React", "Canvas API"], demoLink: "https://github.com/", icon: "😂" }
+    ];
+
+    const funFactsArray = [
+        { emoji: "📐", text: "Мелстрой: 'Стены ровные, код — еще ровнее!'" },
+        { emoji: "🎸", text: "67 шакалов записали рок-хит про деплой." },
+        { emoji: "🐺", text: "Ник '67' = число багов за спринт." },
+        { emoji: "⚡", text: "Легенда: мелстрой переписал 3 фреймворка за ночь." },
+        { emoji: "🔧", text: "Прикол: 'Упало? Перезапусти и скажи, что так задумано'" },
+        { emoji: "🎭", text: "Каждый шакал носит бейсболку с логотипом." }
+    ];
+
+    function renderFunFacts() {
+        const container = document.getElementById('funFactsGrid');
+        if(!container) return;
+        container.innerHTML = "";
+        funFactsArray.forEach(fact => {
+            const div = document.createElement('div');
+            div.className = 'fact-card';
+            div.innerHTML = `<div class="fact-emoji">${fact.emoji}</div><div class="fact-text">${fact.text}</div>`;
+            div.addEventListener('click', () => showToast());
+            container.appendChild(div);
+        });
+    }
+    function showToast() { const t=document.getElementById('secretToast'); t.style.opacity='1'; setTimeout(()=>t.style.opacity='0',1500); }
+
+    function renderProjects() {
+        const container = document.getElementById('projectsContainer');
+        container.innerHTML = '';
+        projectsData.forEach(proj => {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.innerHTML = `
+                <div class="project-icon">${proj.icon}</div>
+                <h3 class="project-title">${proj.title}</h3>
+                <div class="project-desc">${proj.shortDesc}</div>
+                <div class="project-tech">${proj.techStack.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+                <button class="project-link details-btn" data-id="${proj.id}">📖 Подробнее →</button>
+            `;
+            card.querySelector('.details-btn').addEventListener('click', () => openProjectModal(proj));
+            container.appendChild(card);
+        });
+    }
+
+    function openProjectModal(proj) {
+        document.getElementById('modalTitle').innerText = proj.title;
+        document.getElementById('modalDescription').innerText = proj.fullDesc;
+        document.getElementById('modalTechStack').innerHTML = `<strong>🧰 Технологии:</strong> ${proj.techStack.join(', ')}`;
+        document.getElementById('modalLink').href = proj.demoLink;
+        document.getElementById('projectModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeProjectModal() { document.getElementById('projectModal').style.display='none'; document.body.style.overflow='auto'; }
+
+    // -------- ИСПРАВЛЕННАЯ ИГРА ЗМЕЙКА (ЕДА ПОДБИРАЕТСЯ) ----------
+    let snakeCanvas, ctx;
+    let snake = [];
+    let food = { x: 380, y: 250 };
+    let dx = 20, dy = 0;
+    let score = 0;
+    let gameLoop;
+    let gameRunning = true;
+    const gridSize = 20;    // шаг 20px
+    const canvasSize = 500;
+    let pendingDirection = null; // для плавного управления
+
+    function initGame() {
+        // начальная змейка из 3 сегментов
+        snake = [
+            {x: 250, y: 250},
+            {x: 230, y: 250},
+            {x: 210, y: 250}
+        ];
+        dx = 20; dy = 0;
+        pendingDirection = null;
+        score = 0;
+        gameRunning = true;
+        document.getElementById('snakeScore').innerText = score;
+        generateRandomFood();
+        drawGame();
+        if(gameLoop) clearInterval(gameLoop);
+        gameLoop = setInterval(updateGame, 120);
+    }
+
+    function drawGame() {
+        if(!ctx) return;
+        ctx.clearRect(0, 0, canvasSize, canvasSize);
+        // фон
+        ctx.fillStyle = "#0a0f1a";
+        ctx.fillRect(0, 0, canvasSize, canvasSize);
+        // сетка
+        ctx.strokeStyle = "#2a3456";
+        ctx.lineWidth = 0.5;
+        for(let i=0; i<=canvasSize; i+=gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(i,0);
+            ctx.lineTo(i,canvasSize);
+            ctx.stroke();
+            ctx.moveTo(0,i);
+            ctx.lineTo(canvasSize,i);
+            ctx.stroke();
+        }
+        // змейка (шакал)
+        snake.forEach((seg, idx) => {
+            ctx.fillStyle = idx === 0 ? "#f7b32b" : "#e09d00";
+            ctx.shadowBlur = 3;
+            ctx.fillRect(seg.x, seg.y, gridSize-1, gridSize-1);
+        });
+        ctx.shadowBlur = 0;
+        // еда (золотая монетка / яблоко)
+        ctx.fillStyle = "#ffd966";
+        ctx.beginPath();
+        ctx.arc(food.x+10, food.y+10, 8, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "#e09d00";
+        ctx.beginPath();
+        ctx.arc(food.x+10, food.y+10, 4, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "#ffaa33";
+        ctx.beginPath();
+        ctx.arc(food.x+6, food.y+6, 2, 0, 2*Math.PI);
+        ctx.fill();
+    }
+
+    // генерация еды в свободной позиции
+    function generateRandomFood() {
+        const maxPos = canvasSize / gridSize; // 25
+        let newFood;
+        let valid = false;
+        let attempts = 0;
+        while(!valid && attempts < 1000) {
+            const randX = Math.floor(Math.random() * maxPos) * gridSize;
+            const randY = Math.floor(Math.random() * maxPos) * gridSize;
+            newFood = {x: randX, y: randY};
+            // проверяем не совпадает ли с телом змеи
+            if(!snake.some(segment => segment.x === newFood.x && segment.y === newFood.y)) {
+                valid = true;
+            }
+            attempts++;
+        }
+        food = newFood;
+    }
+
+    function updateGame() {
+        if(!gameRunning) return;
+        
+        // применить накопленное направление
+        if(pendingDirection) {
+            dx = pendingDirection.dx;
+            dy = pendingDirection.dy;
+            pendingDirection = null;
+        }
+        
+        const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+        
+        // проверка столкновения со стенами
+        if(head.x < 0 || head.x >= canvasSize || head.y < 0 || head.y >= canvasSize) {
+            gameOver();
+            return;
+        }
+        
+        // проверка столкновения с собой
+        if(snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+            gameOver();
+            return;
+        }
+        
+        // добавляем новую голову
+        snake.unshift(head);
+        
+        // проверка: съели ли еду?
+        if(head.x === food.x && head.y === food.y) {
+            // съели - увеличиваем счет, не удаляем хвост
+            score++;
+            document.getElementById('snakeScore').innerText = score;
+            generateRandomFood();
+            // небольшая анимация тоста
+            if(score % 5 === 0) {
+                showToastMsg(`🍎 +${score} очков! Шакал сыт!`);
+            }
+        } else {
+            // не съели - удаляем хвост
+            snake.pop();
+        }
+        
+        drawGame();
+    }
+
+    function gameOver() {
+        gameRunning = false;
+        clearInterval(gameLoop);
+        drawGameOverMessage();
+        showToastMsg(`💀 ИГРА ОКОНЧЕНА! Счёт: ${score} 🐍`);
+    }
+    
+    function drawGameOverMessage() {
+        if(!ctx) return;
+        ctx.fillStyle = "rgba(0,0,0,0.8)";
+        ctx.fillRect(0, 0, canvasSize, canvasSize);
+        ctx.font = "bold 24px 'Segoe UI'";
+        ctx.fillStyle = "#f7b32b";
+        ctx.shadowBlur = 0;
+        ctx.fillText("GAME OVER", canvasSize/2-85, canvasSize/2-20);
+        ctx.font = "16px monospace";
+        ctx.fillStyle = "#ffde9c";
+        ctx.fillText(`Счёт: ${score}`, canvasSize/2-45, canvasSize/2+20);
+        ctx.font = "12px monospace";
+        ctx.fillStyle = "#aaa";
+        ctx.fillText("Нажми 'Новая игра'", canvasSize/2-70, canvasSize/2+60);
+    }
+    
+    function showToastMsg(msg) { 
+        const t=document.getElementById('secretToast'); 
+        const originalText = t.innerText;
+        t.innerText = msg; 
+        t.style.opacity='1'; 
+        setTimeout(()=>{ 
+            t.style.opacity='0'; 
+            setTimeout(()=>t.innerText=originalText, 300);
+        }, 1800);
+    }
+
+    function restartSnake() { 
+        if(gameLoop) clearInterval(gameLoop); 
+        initGame(); 
+    }
+    
+    function changeDirection(newDx, newDy) {
+        if(!gameRunning) return;
+        // запрещаем резкий разворот на 180 градусов
+        if((dx === -newDx && dy === -newDy)) return;
+        // сохраняем направление для следующего кадра
+        pendingDirection = {dx: newDx, dy: newDy};
+    }
+
+    // Открытие модалки змейки
+    const snakeModal = document.getElementById('snakeModal');
+    function openSnakeModal() {
+        snakeModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        if(!snakeCanvas) { 
+            snakeCanvas = document.getElementById('snakeCanvas'); 
+            ctx = snakeCanvas.getContext('2d'); 
+        }
+        initGame();
+    }
+    function closeSnakeModal() { 
+        if(gameLoop) clearInterval(gameLoop);
+        snakeModal.style.display = 'none'; 
+        document.body.style.overflow = 'auto';
+        gameRunning = false;
+    }
+
+    // Лайки и аватар
+    let likeCount = parseInt(localStorage.getItem('shakalLikes')) || 0;
+    document.getElementById('likeCountDisplay').innerText = likeCount;
+    document.getElementById('secretLikeBtn').addEventListener('click', () => { 
+        likeCount++; 
+        localStorage.setItem('shakalLikes', likeCount); 
+        document.getElementById('likeCountDisplay').innerText = likeCount; 
+        showToast(); 
+        if(likeCount===67) alert('🔥 СТАЯ ЛИКУЕТ! 67 ЛАЙКОВ!'); 
+    });
+    let avatarClick=0; 
+    document.getElementById('crazyAvatar').addEventListener('click',()=>{ 
+        avatarClick++; 
+        showToast(); 
+        if(avatarClick===7) alert('🎉 Мелстрой: "Ты нашел секрет!"'); 
+        if(avatarClick>12) avatarClick=0; 
+    });
+
+    // Управление с клавиатуры для змейки
+    window.addEventListener('keydown', (e) => {
+        if(snakeModal.style.display !== 'flex') return;
+        const key = e.key;
+        if(key === 'ArrowUp') { changeDirection(0, -20); e.preventDefault(); }
+        else if(key === 'ArrowDown') { changeDirection(0, 20); e.preventDefault(); }
+        else if(key === 'ArrowLeft') { changeDirection(-20, 0); e.preventDefault(); }
+        else if(key === 'ArrowRight') { changeDirection(20, 0); e.preventDefault(); }
+    });
+    
+    document.querySelectorAll('.dir-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const dir = btn.getAttribute('data-dir');
+            if(dir === 'up') changeDirection(0, -20);
+            else if(dir === 'down') changeDirection(0, 20);
+            else if(dir === 'left') changeDirection(-20, 0);
+            else if(dir === 'right') changeDirection(20, 0);
+        });
+    });
+    
+    document.getElementById('restartSnakeBtn').addEventListener('click', () => restartSnake());
+    document.getElementById('openSnakeGameBtn').addEventListener('click', openSnakeModal);
+    document.getElementById('closeSnakeModal').addEventListener('click', closeSnakeModal);
+    document.getElementById('closeProjectModal').addEventListener('click', closeProjectModal);
+    window.addEventListener('click', (e) => { 
+        if(e.target === snakeModal) closeSnakeModal(); 
+        if(e.target === document.getElementById('projectModal')) closeProjectModal(); 
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderFunFacts();
+        renderProjects();
+        console.log("%c🐺 СТАЯ 67 МЕЛСТРОЙ ШАКАЛОВ | ЗМЕЙКА ИСПРАВЛЕНА — ЕДА ПОДБИРАЕТСЯ! 🍎", "color:#F7B32B; font-size:14px; font-weight:bold;");
+    });
+</script>
+</body>
+</html>
